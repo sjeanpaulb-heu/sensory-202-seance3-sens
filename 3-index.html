@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing sensoriel · 202 · Séance 3 · L'ouïe, l'odorat, le toucher, le goût</title>
+<style>
+:root{--n1:#0a1030;--n2:#17205a;--v:#3b2a8f;--gold:#e9c46a;--or:#f26a1b;--ink:#eef1ff;--mut:#aab4e6;--ok:#27c281;--ko:#ff6b6b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#03061a;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0 0 46px 0;display:flex;align-items:center;justify-content:center}
+.slide{width:min(100vw,calc((100vh - 46px)*16/9));aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;background:linear-gradient(135deg,var(--n1),var(--n2) 70%,#241660);padding:0}
+.slide.sec{background:linear-gradient(135deg,#7a2a05,var(--or) 60%,#ffb347)}
+.slide.qs{background:linear-gradient(135deg,#1b1054,#3b2a8f 70%,#52319f)}
+.slide.rev{background:linear-gradient(135deg,#0b3b3a,#0f5a55 70%,#12766b)}
+.logo{position:absolute;right:3%;top:4.2%;font:800 1.5cqw Georgia,serif;letter-spacing:.25cqw;color:var(--gold);opacity:.9}
+.slide::after{content:"À RETENIR · cette séance sert à réviser ton QCM de vendredi 14h";position:absolute;right:9%;top:2.6%;font-size:1cqw;font-weight:700;letter-spacing:.08cqw;color:#1b1340;background:#e9c46a;padding:.3cqw 1cqw;border-radius:2cqw;white-space:nowrap;z-index:5}
+.tag{position:absolute;left:4%;top:3.2%;font-size:1.25cqw;letter-spacing:.2cqw;color:var(--mut);text-transform:uppercase;font-weight:700}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:var(--gold);margin:0;font-weight:700}
+.t{position:absolute;left:4.5%;top:7.5%;right:14%;font:700 3.6cqw/1.1 Georgia,serif;color:var(--gold);padding-left:1.4cqw;border-left:.7cqw solid var(--or)}
+.t small{display:block;font:500 1.6cqw/1.3 system-ui,sans-serif;color:var(--mut);margin-top:.7cqw}
+.t .en{display:block;font:italic 500 1.5cqw/1.2 system-ui,sans-serif;color:#9ba6e0;margin-top:.5cqw}
+.body{position:absolute;left:4.5%;right:4.5%;top:25%;bottom:11%}
+.foot{position:absolute;left:4.5%;right:4.5%;bottom:3.2%;font-size:1.55cqw;line-height:1.3;color:#d5dcff;border-top:.15cqw solid rgba(233,196,106,.45);padding-top:.8cqw}
+.cards{display:grid;gap:1.6cqw;height:100%}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c1{grid-template-columns:1fr}
+.card{background:rgba(255,255,255,.08);border:.15cqw solid rgba(255,255,255,.16);border-radius:1.2cqw;padding:1.7cqw 1.8cqw;display:flex;flex-direction:column;gap:.7cqw}
+.card h3{margin:0;font:700 2.1cqw/1.15 Georgia,serif;color:var(--gold)}
+.card p{margin:0;font-size:1.78cqw;line-height:1.38;color:var(--ink)}
+.card.or{background:rgba(242,106,27,.22);border-color:var(--or)}.card.gr{background:rgba(39,194,129,.16);border-color:var(--ok)}.card.bl{background:rgba(91,120,255,.18);border-color:#6f86ff}
+.card small{font-size:1.35cqw;color:var(--mut)}
+.big{font:700 3.2cqw/1.2 Georgia,serif;color:#fff}.big em{color:var(--gold);font-style:normal}
+.lead{font-size:2.2cqw;line-height:1.4;color:var(--ink)}.lead b{color:var(--gold)}
+.opts{display:grid;gap:1.1cqw;margin-top:1.4cqw}.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:1.2cqw;align-items:center;background:rgba(255,255,255,.1);border:.2cqw solid rgba(255,255,255,.2);border-radius:1cqw;padding:1.05cqw 1.5cqw;font-size:2cqw;line-height:1.25}
+.opt i{flex:none;width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--gold);color:#1b1054;font:800 1.8cqw/3.2cqw system-ui;text-align:center;font-style:normal}
+.show .opt.good{background:rgba(39,194,129,.28);border-color:var(--ok)}.show .opt:not(.good){opacity:.5}
+.qtxt{font:600 2.55cqw/1.3 system-ui,sans-serif;color:#fff}.qtxt .en{display:block;font:italic 400 1.5cqw/1.2 system-ui;color:#b9c2f2;margin-top:.5cqw}
+.ans{display:none;margin-top:1.4cqw;background:rgba(39,194,129,.18);border-left:.7cqw solid var(--ok);border-radius:.8cqw;padding:1.1cqw 1.6cqw;font-size:1.8cqw;line-height:1.38}
+.show .ans{display:block}.ans b{color:#8ff0c3}
+.rbtn{position:absolute;right:4.5%;bottom:3.8%;background:var(--gold);color:#1b1054;border:0;border-radius:2cqw;font:800 1.5cqw system-ui;padding:.7cqw 1.7cqw;cursor:pointer;z-index:5}
+.show .rbtn{display:none}
+.bars .r{display:grid;grid-template-columns:15cqw 1fr 8cqw;gap:1.4cqw;align-items:center;margin:1.15cqw 0;font-size:2.1cqw}
+.bars .tr{height:3cqw;background:rgba(255,255,255,.12);border-radius:1.5cqw;overflow:hidden}.bars .tr div{height:100%;background:linear-gradient(90deg,var(--or),var(--gold));border-radius:1.5cqw;width:0;transition:width 1.1s}
+.bars b{font:800 2.3cqw Georgia,serif;color:var(--gold)}
+.sem{display:grid;gap:1.4cqw;height:100%}.sem .row{display:grid;grid-template-columns:7cqw 1fr;gap:1.4cqw;background:rgba(255,255,255,.08);border-radius:1.1cqw;padding:1.3cqw 1.6cqw;border:.15cqw solid rgba(255,255,255,.15)}
+.sem .L{font:800 4.8cqw Georgia,serif;color:var(--or);line-height:1;text-align:center}.sem .L small{display:block;font:600 1.15cqw system-ui;color:var(--mut);letter-spacing:.1cqw}
+.sem ul{margin:0;padding-left:2cqw;font-size:1.75cqw;line-height:1.4}.sem li{margin:.1cqw 0}
+table.tb{width:100%;border-collapse:collapse;font-size:1.9cqw}table.tb td,table.tb th{border-bottom:.15cqw solid rgba(255,255,255,.22);padding:.9cqw 1.1cqw;text-align:left}table.tb th{color:var(--gold);font-family:Georgia,serif;font-size:1.9cqw}
+.snd{display:inline-flex;align-items:center;gap:.8cqw;background:var(--or);color:#fff;border:0;border-radius:1.5cqw;font:800 1.9cqw system-ui;padding:.9cqw 2cqw;margin:.4cqw 1cqw .4cqw 0;cursor:pointer}
+.chip{display:inline-block;background:var(--or);color:#fff;border-radius:2cqw;padding:.3cqw 1.2cqw;font:800 1.5cqw system-ui}
+.secbig{position:absolute;left:6%;right:10%;top:30%;font:700 7cqw/1.05 Georgia,serif;color:#fff}.secbig em{display:block;font:italic 500 2.6cqw/1.3 system-ui;color:#ffe9cf;margin-top:2cqw}
+.pct{position:absolute;right:7%;top:12%;font:800 11cqw Georgia,serif;color:rgba(255,255,255,.22)}
+.cover h1{position:absolute;left:6%;right:8%;top:14%;font-size:4.9cqw;line-height:1.1}.cover .sb{position:absolute;left:6%;right:8%;top:60%;font-size:2.4cqw;color:#fff;line-height:1.4}.cover .en{font:italic 1.9cqw system-ui;color:#b9c2f2;position:absolute;left:6%;top:50%}
+.cover .by{position:absolute;left:6%;bottom:6%;font-size:1.6cqw;color:var(--mut)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:46px;background:#02051a;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:14px;color:#9aa6e8}
+#bar button{background:#1c2766;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}#prog{flex:1;height:5px;background:#1c2766;border-radius:3px;overflow:hidden}#prog div{height:100%;background:var(--gold);width:0}
+#cd{position:fixed;right:18px;top:14px;background:#000a;color:#fff;font:800 22px system-ui;padding:6px 14px;border-radius:12px;display:none;z-index:50}
+.ck{position:absolute;left:4.5%;bottom:3.8%;font-size:1.5cqw;color:var(--mut)}
+.timer{display:inline-block}
+.draw input{font-size:2cqw;width:8cqw;padding:.4cqw .8cqw;border-radius:.6cqw;border:0}
+.dr{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw;margin-top:1.4cqw}.dr div{background:rgba(255,255,255,.1);border-radius:.9cqw;padding:.9cqw 1.2cqw;font-size:1.9cqw}.dr b{color:var(--gold)}
+@media print{
+ @page{size:297mm 167mm;margin:0}
+ html,body{overflow:visible;height:auto;background:#fff}
+ #stage{position:static;display:block}#bar,#cd{display:none}
+ .slide{width:297mm;height:167mm;aspect-ratio:auto;page-break-after:always;break-after:page;display:block !important}
+ .ans{display:block !important}.show .opt:not(.good),.opt{opacity:1}.rbtn{display:none}
+ .opt.good{background:rgba(39,194,129,.28);border-color:var(--ok)}
+ .bars .tr div{transition:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body>
+<div id="stage"><div class="slide" id="slide"></div></div>
+<div id="cd"></div>
+<div id="bar"><button onclick="go(-1)">←</button><button onclick="go(1)">→</button><span id="pos"></span><div id="prog"><div></div></div><button onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Plein écran (F)</button><span>R : révéler · ← → : naviguer</span></div>
+<script>
+const L='ABCD';
+const LOGO='<div class="logo">ESCE</div>';
+const T=(h,s,en)=>`<div class="t">${h}${s?`<small>${s}</small>`:''}${en?`<span class="en">${en}</span>`:''}</div>${LOGO}`;
+const FT=f=>f?`<div class="foot">${f}</div>`:'';
+const C=(cls,h,p,sm)=>`<div class="card ${cls||''}"><h3>${h}</h3><p>${p}</p>${sm?`<small>${sm}</small>`:''}</div>`;
+const CARDS=(n,arr)=>`<div class="cards c${n}">${arr.join('')}</div>`;
+const SEM=(S,E,M)=>`<div class="sem"><div class="row"><div class="L">S<small>SOCIÉTÉ</small></div><ul>${S.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="row"><div class="L">E<small>ENVIRON-<br>NEMENT</small></div><ul>${E.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="row"><div class="L">M<small>MARQUE</small></div><ul>${M.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+/* question slide: q, en, options[], good index, explanation, extra html (buttons) */
+const Q=(tag,title,q,en,opts,good,ans,extra,two)=>({cls:'qs',rev:1,html:`<div class="tag">${tag}</div>${T(title)}<div class="body"><div class="qtxt">${q}${en?`<span class="en">${en}</span>`:''}</div>${extra||''}<div class="opts ${two?'two':''}">${opts.map((o,i)=>`<div class="opt ${i===good?'good':''}"><i>${L[i]}</i><span>${o}</span></div>`).join('')}</div><div class="ans">${ans}</div></div><button class="rbtn" onclick="reveal()">Révéler (R)</button>`});
+const SEC=(n,title,sub,pct)=>({cls:'sec',html:`<div class="tag" style="color:#ffe3c2">${n}</div><div class="pct">${pct}</div><div class="secbig">${title}<em>${sub}</em></div>${LOGO}`});
+const SL=(tag,h,s,en,body,foot)=>({html:`<div class="tag">${tag}</div>${T(h,s,en)}<div class="body">${body}</div>${FT(foot)}`});
+
+/* ---------- sound ---------- */
+let AC=null;function ac(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==='suspended')AC.resume();return AC}
+let stopT=[];function stopSnd(){stopT.forEach(clearTimeout);stopT=[];try{speechSynthesis.cancel()}catch(e){}}
+function tempo(bpm,btn){stopSnd();const a=ac();if(!a)return;const notes=[261.6,329.6,392,523.3,392,329.6,293.7,392],step=60/bpm;let t=a.currentTime+.05;const dur=7;let n=0;while(t-a.currentTime<dur){const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=notes[n%notes.length];g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+step*.9);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+step);t+=step;n++}}
+function say(w){stopSnd();try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function tone(kind){stopSnd();const a=ac();if(!a)return;const t=a.currentTime+.05;const seq=kind==='sweet'?[[1318,0],[1568,.25],[2093,.5]]:[[130,0],[110,.35],[98,.7]];seq.forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type=kind==='sweet'?'sine':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.linearRampToValueAtTime(kind==='sweet'?.2:.12,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.5);o.connect(g);g.connect(a.destination);o.start(t+d);o.stop(t+d+.55)})}
+const SB=(js,l)=>`<button class="snd" onclick="${js}">▶ ${l}</button>`;
+
+/* ---------- slides ---------- */
+const S=[];
+S.push({cls:'cover',html:`<div class="cover"><div class="tag">Marketing sensoriel · Séance 3 · Groupe 202</div>${LOGO}<h1>Tu entends la marque.<br>Tu la sens, tu la touches, tu la goûtes.</h1><div class="en">You hear the brand. You smell it, touch it, taste it.</div><div class="sb">L'ouïe · l'odorat · le toucher · le goût<br><b style="color:#e9c46a">Important : cette séance est ta révision pour le QCM de vendredi 14h.</b><br>Chaque expérience et chaque réponse du cours peut tomber au QCM.</div><div class="by">2A · ESCE · Stephen J. Blackman · mercredi 9 décembre · 10h45 · prénoms uniquement, aucune note attribuée par un système automatique</div></div>`});
+S.push(SL('Programme','Le déroulé de la séance','Deux heures · une pause · une séance de révision pour le QCM','Today\'s plan',`<table class="tb"><tr><th>Heure</th><th>Quoi</th></tr>
+<tr><td>10h45</td><td><b>Pourquoi cette séance compte</b> · elle prépare le QCM de vendredi</td></tr>
+<tr><td>10h50</td><td><b>L'ouïe</b> · musique, volume, noms de marque</td></tr>
+<tr><td>11h15</td><td><b>L'odorat</b> · mémoire et congruence</td></tr>
+<tr><td>11h35</td><td><b>Pause · 10 minutes</b></td></tr>
+<tr><td>11h45</td><td><b>Le toucher</b> · luxe, discount, besoin de toucher</td></tr>
+<tr><td>12h05</td><td><b>Le goût</b> · la vue et l'ouïe changent la saveur</td></tr>
+<tr><td>12h20</td><td><b>Révision pour vendredi</b> · carte de révision et trois questions d'entraînement</td></tr>
+<tr><td>12h40</td><td><b>Vendredi</b> · QCM puis présentations intermédiaires</td></tr></table>`,'Se tromper ne fait jamais perdre de point : on répond à main levée, on vérifie, on comprend pourquoi.'));
+S.push(SL('Retour','Ce que tu sais déjà','Séances 1 et 2','What you already know',CARDS(3,[
+ C('bl','Séance 1 · Krishna','Le marketing sensoriel engage les sens du consommateur et influence sa <b>perception</b>, son <b>jugement</b> et son <b>comportement</b>.','Sensation → perception → émotion, cognition → comportement'),
+ C('or','Séance 2 · le cerveau','Attention, mémoire, système 1 et système 2, neuromarketing : un indice à interpréter, pas une pensée lue. Puis <b>la vue</b>.','Illustration ≠ preuve'),
+ C('gr','La grille S.E.M. (Hultén)','<b>S</b>ociété · <b>E</b>nvironnement · <b>M</b>arque. Pour chaque sens : le stimulus, la perception visée, le symbolisme.','Elle revient pour chaque sens aujourd\'hui')]),'Aujourd\'hui : les quatre autres sens. La vue est faite.'));
+S.push({html:`<div class="tag">Retour</div>${T('Le poids des sens','Bronner & Hirt (2009)','The weight of the senses')}<div class="body"><div class="bars">${[['👁 Vue',83],['👂 Ouïe',11],['👃 Odorat',3.5],['✋ Toucher',1.5],['👅 Goût',1]].map(x=>`<div class="r"><span>${x[0]}</span><div class="tr"><div data-w="${x[1]}"></div></div><b>${String(x[1]).replace('.',',')} %</b></div>`).join('')}</div><div class="lead" style="margin-top:2cqw">Les cinq totalisent 100 %, mais l'expérience vaut <b>plus que la somme</b> : le cerveau travaille en <b>Gestalt</b>, les sens se renforcent entre eux.</div></div>${FT('Un sens faible en poids peut être énorme en souvenir ou en émotion. On va le voir pour l\'odorat.')}`,on:()=>setTimeout(()=>document.querySelectorAll('.bars .tr div').forEach(d=>d.style.width=d.dataset.w+'%'),80)});
+
+/* ===== OUÏE ===== */
+S.push(SEC('Sens n° 1','L\'ouïe','Ce que ta boutique fait entendre, tu ne le choisis pas toujours. Elle, si.','11 %'));
+S.push(SL('L\'ouïe','L\'ouïe dans la grille S.E.M.','Hultén (2015) · ce que tu vas écouter','Hearing in the S.E.M. grid',SEM(['ce que la culture entend comme luxe (silence, classique) ou comme discount (annonces, pop)','les goûts musicaux de la cible','ce que la musique dit du client'],['musique : tempo, volume, genre','acoustique, bruits, annonces, caisses','voix du personnel, bruit des clients'],['logo sonore, jingle','son du produit, du packaging, de la porte','cohérence site · pub · boutique']),'Pour chaque case : le stimulus (ce qu\'on entend), la perception (ce qu\'on ressent), le symbolisme (ce que ça dit).'));
+S.push(Q('Expérience · main levée','Même magasin, deux tempos','Écoute A, puis B. Avec quel tempo les clients d\'un supermarché restent-ils le plus longtemps ?','Listen to A, then B. With which tempo do shoppers stay longer?',['A · tempo lent','B · tempo rapide'],0,'<b>Tempo lent.</b> Les clients marchent moins vite et les ventes du supermarché augmentent de <b>38 %</b> (Milliman, 1982). Au restaurant : plus de temps à table, plus de boissons (Milliman, 1986).',SB('tempo(60)','Écouter A (lent)')+SB('tempo(150)','Écouter B (rapide)'),true));
+S.push(SL('L\'ouïe','Trois boutons sur la musique','Garlin & Owen (2006) · méta-analyse de 32 études','Three dials on a shop\'s music',CARDS(3,[
+ C('bl','Le tempo','<b>Lent</b> : on ralentit, on reste, on dépense plus (Milliman, 1982 ; 1986). <b>Rapide</b> : on circule, on sort, utile aux heures de pointe.'),
+ C('or','Le volume','<b>Fort</b> : on reste moins longtemps, on dépense autant (Smith & Curnow, 1966). Se mesure en décibels, avec une appli sonomètre.'),
+ C('gr','Le genre','<b>Classique</b> : panier plus cher (Areni & Kim, 1993). Musique du pays : vin du pays (North, Hargreaves & McKendrick, 1999).')]),'Une musique congruente avec la marque = plus de temps, plus d\'achats (Garlin & Owen, 2006).'));
+S.push(Q('Expérience · main levée','La cave à vin','Une cave à vin passe de la musique classique, puis du top 40. Avec laquelle les clients achètent-ils le vin le plus cher ?','A wine shop plays classical, then top 40. When do people buy the pricier wine?',['A · la musique classique','B · le top 40'],0,'<b>Classique</b> : pas plus de bouteilles, des bouteilles <b>plus chères</b> (Areni & Kim, 1993). La musique dit « ici, c\'est haut de gamme ».',null,true));
+S.push(Q('Expérience · main levée','90 décibels','Abercrombie & Fitch diffuse sa musique à 85-90 dB. Pourquoi ?','Why does A&F play music at 85-90 dB?',['pour vendre plus vite','pour trier la clientèle','pour couvrir le bruit de la rue','par erreur'],1,'<b>Pour trier la clientèle</b> : les parents restent dehors, les 15-25 ans entrent. Le volume est un <b>filtre de cible</b> (le S de S.E.M.). À volume fort, les clients restent moins longtemps mais dépensent autant (Smith & Curnow, 1966).',null,true));
+S.push(SL('L\'ouïe','Les décibels, pour situer','Ce que tu peux mesurer toi-même avec une appli sonomètre','Decibels, for scale',`<table class="tb"><tr><th>Niveau</th><th>Ce que ça évoque</th></tr><tr><td>30 dB</td><td>bibliothèque</td></tr><tr><td>50 dB</td><td>boutique de luxe, conversation calme</td></tr><tr><td>65 dB</td><td>supermarché, caisses, annonces</td></tr><tr><td>80 dB</td><td>rue passante, discount le samedi</td></tr><tr><td>90 dB</td><td>Abercrombie, concert : 8 h maximum par jour</td></tr></table>`,'Au-delà de 80 dB, la musique n\'est plus une ambiance : c\'est un filtre. Qui reste, qui sort ? C\'est le S de S.E.M.'));
+S.push(Q('Expérience · sur papier puis main levée','Du vin français ou allemand ?','North, Hargreaves & McKendrick (1999) : un rayon propose des vins français et allemands. On diffuse de la musique française. Que se passe-t-il ?','French wine or German wine? Music in the shop is French.',['le vin français se vend environ 5 fois plus que l\'allemand','le vin français se vend environ 2 fois plus','les deux se vendent à parts égales','le vin allemand se vend plus'],0,'<b>5 fois plus</b> de vin français avec la musique française. Avec de la musique allemande : le vin allemand se vend <b>2 fois</b> plus. Pourtant, environ <b>1 client sur 7</b> seulement dit que la musique a influencé son choix : le son agit sans qu\'on s\'en rende compte.'));
+S.push(Q('Expérience · écoute puis main levée','Deux glaces, deux noms','Même glace, deux noms : « Frish » et « Frosh ». Laquelle paraît la plus crémeuse ?','Same ice cream, two names. Which one sounds creamier?',['Frish','Frosh'],1,'<b>Frosh</b> : les voyelles arrière (o, a) évoquent le gros, le lent, le doux ; les voyelles avant (i) le petit, le vif, le léger (Sapir, 1929 ; Klink, 2000 ; Yorkston & Menon, 2004). Un nom de marque est déjà un stimulus sonore.',SB("say('Frish')",'Frish')+SB("say('Frosh')",'Frosh'),true));
+S.push(SL('L\'ouïe','La marque qu\'on reconnaît les yeux fermés','Lindstrom (2005) · Krishna (2012)','The brand you recognise with your eyes shut',CARDS(4,[
+ C('bl','Logo sonore','Les quatre notes de la SNCF, le « ta-dum » d\'une plateforme de séries : 2 secondes, reconnues sans image.'),
+ C('or','Voix de marque','Qui parle, à quel rythme, dans quel registre ? La voix de l\'accueil fait partie du E de S.E.M.'),
+ C('gr','Son du produit','Portière d\'une berline, clic d\'une capsule, froissement d\'un sac : des sons conçus, pas subis.'),
+ C('','Silence','Le luxe achète souvent du silence : moquette, plafonds, pas d\'annonces. Le vide sonore, comme le vide visuel.')]),'Dans tes deux boutiques : note tout son de marque entendu. Aucun ? C\'est aussi un résultat.'));
+S.push(SL('L\'ouïe','Le son n\'a pas le même sens partout','Le S de S.E.M. · et le pop-up Barbade','Sound does not mean the same everywhere',CARDS(3,[
+ C('bl','Le silence','Luxe en France. Froideur ou malaise dans beaucoup de cultures de marché, où le bruit, c\'est la vie.'),
+ C('or','Le volume','90 dB : filtre de cible à Paris. Norme d\'un marché à Bridgetown un samedi matin.'),
+ C('gr','La Barbade','Soca, calypso, tuk band, spouge : une musique nationale, pas un « son des îles ». Du reggae dans un pop-up Barbade, c\'est se tromper de pays.')]),'Pour le blueprint : chaque son choisi, sa perception visée, son symbolisme, sa source, et le risque culturel nommé.'));
+S.push({cls:'sec',html:`<div class="tag" style="color:#ffe3c2">La règle du semestre</div>${LOGO}<div class="secbig" style="font-size:4.4cqw;top:26%">La musique raconte-t-elle la même histoire que la vitrine ?<em>Does the music tell the same story as the window? Un son qui contredit l'image est un défaut, pas un détail.</em></div>`});
+
+/* ===== ODORAT ===== */
+S.push(SEC('Sens n° 2','L\'odorat','Le sens le plus direct, le plus lié à la mémoire.','3,5 %'));
+S.push(Q('Devine · main levée','Combien d\'odeurs ?','Combien d\'odeurs différentes le nez humain peut-il distinguer ?','How many smells can the human nose tell apart?',['environ 10 000','environ un million','environ un milliard','plus de mille milliards'],3,'Selon Bushdid et al. (2014, <i>Science</i>) : <b>plus de mille milliards</b>. Le chiffre est discuté (Gerkin & Castro, 2015), mais l\'ordre de grandeur est le message : le nez distingue bien plus que l\'œil, et nous n\'avons presque pas de mots pour le dire.',null,true));
+S.push(SL('L\'odorat','L\'odorat dans la grille S.E.M.','Hultén (2015) · le sens le plus direct, le plus lié à la mémoire','Smell in the S.E.M. grid',SEM(['ce que la culture associe à « propre », « luxe », « maison »','plaisir, familiarité, intensité : jugés en une seconde','Proust : l\'odeur rappelle un moment, pas une idée'],['odeur d\'ambiance (diffuseur, ventilation)','odeur associée ou non au produit','odeurs parasites : cuisine, renfermé, foule'],['odeur du produit : attribut principal ou secondaire','signature olfactive de la marque','même odeur en boutique, sur le sac, dans le colis ?']),'On s\'habitue vite à une odeur : note ce que tu sens dans les 10 premières secondes, à l\'entrée.'));
+S.push(Q('Expérience · main levée','Deux crayons','Un groupe reçoit un crayon parfumé, l\'autre un crayon sans odeur, avec la même liste de qualités. Deux semaines plus tard, qui se souvient le mieux des qualités du crayon ?','Two weeks later, who remembers the pencil\'s qualities best?',['ceux qui ont eu le crayon parfumé','ceux qui ont eu le crayon sans odeur'],0,'<b>Le crayon parfumé</b> (Krishna, Lwin & Morrin, 2010). L\'odeur aide à <b>encoder</b> le souvenir, pas seulement à le retrouver : la mémoire était meilleure même sans re-sentir l\'odeur. C\'est le <b>phénomène de Proust</b>, mesuré.',null,true));
+S.push(Q('Expérience · main levée','La bonne odeur au bon endroit','Dans une librairie, quelle odeur fait le mieux réagir les clients ?','In a bookshop, which smell works best?',['café','parfum','savon','aucune odeur'],0,'<b>Le café</b> : une odeur associée au lieu (lire + café). Une odeur agréable mais non associée (savon dans une librairie) peut provoquer des réactions négatives (Parson, 2009). <b>Agréable ne suffit pas : il faut congruent.</b>',null,true));
+S.push(SL('L\'odorat','Une odeur peut devenir la marque','Hultén (2015) · Krishna (2013)','A smell can become the brand',CARDS(4,[
+ C('bl','Attribut principal','Le parfum, la bougie, le savon : l\'odeur <b>est</b> le produit.'),
+ C('or','Attribut secondaire','L\'odeur de cuir d\'une voiture neuve, d\'un sac, d\'une chambre d\'hôtel.'),
+ C('gr','Signature olfactive','Une odeur diffusée partout et toujours la même : Westin et son « White Tea » dans ses hôtels.'),
+ C('','Marque olfactive','Rare, mais possible : une odeur d\'herbe coupée a été protégée pour des balles de tennis aux Pays-Bas.')]),'Pour tes deux marques : odeur d\'ambiance ? signature ? aucune ? Une boutique sans odeur, c\'est aussi un choix, ou un oubli.'));
+S.push(SL('L\'odorat','Ce que les odeurs font à l\'humeur','Effets rapportés dans le cours · à vérifier sur le terrain, pas à réciter','What smells do to mood',`<table class="tb"><tr><th>Odeur</th><th>Effet rapporté</th></tr><tr><td>Vanille</td><td>confort, douceur</td></tr><tr><td>Agrumes</td><td>énergie</td></tr><tr><td>Menthe</td><td>concentration</td></tr><tr><td>Lavande</td><td>détente</td></tr></table>`,'Ce sont des associations culturelles (le S de S.E.M.), pas des lois.'));
+S.push({cls:'sec',html:`<div class="tag" style="color:#ffe3c2">Pause</div>${LOGO}<div class="secbig" style="top:28%">Pause · 10 minutes<em>On reprend avec le toucher. Pense à une boutique où tu as eu envie de tout toucher.</em></div><div style="position:absolute;right:7%;bottom:8%"><button class="snd" onclick="cdown(10)">⏱ Lancer 10 min</button></div>`});
+
+/* ===== TOUCHER ===== */
+S.push(SEC('Sens n° 3','Le toucher','Poids, matière, température : ce que la main juge avant les yeux.','1,5 %'));
+S.push(SL('Le toucher','Le toucher dans la grille S.E.M.','Hultén (2015) · Peck & Childers (2003)','Touch in the S.E.M. grid',SEM(['besoin de toucher : fort chez les uns, faible chez les autres','poignée de main, bise, distance : codes culturels','ce qu\'on a le droit de toucher, et qui'],['produits à portée de main ou sous vitrine','matériaux : sol, comptoir, poignée, siège','contact avec le personnel'],['poids, texture, température du produit','packaging : rigide, lourd, mat, gaufré','le sac : papier épais, poignée en ruban']),'<b>Toucher instrumental</b> : je touche pour juger (la maturité d\'un fruit). <b>Toucher autotélique</b> : je touche pour le plaisir (caresser un cachemire).'));
+S.push(Q('Expérience · main levée','Un geste à l\'entrée','À l\'entrée d\'une librairie, un vendeur effleure le bras du client. Le client…','At a bookshop entrance, a salesperson lightly touches the customer\'s arm. The customer…',['part plus vite','reste plus longtemps et achète plus','ne remarque rien','se plaint'],1,'<b>Il reste plus longtemps et achète plus</b>, et juge le magasin plus aimable (Hornik, 1992). Attention au S de S.E.M. : en France en 2026, toucher un client sans son accord est mal vu, voire inacceptable. Ce qui marchait dans une étude des années 1990 peut être un risque aujourd\'hui.',null,true));
+S.push(Q('Expérience · main levée','Qui a le droit de toucher ?','Dans quelle bijouterie peux-tu prendre un bijou en main sans rien demander ?','In which jeweller can you pick up a piece without asking?',['Tiffany & Co.','Claire\'s'],1,'<b>Claire\'s</b> : tout est à portée de main. Chez Tiffany, le toucher est un rituel : le vendeur sort la pièce, la pose sur un plateau, vous la tend. <b>Contrôler le toucher est un code du luxe ; libérer le toucher est un code du discount.</b> C\'est du symbolisme tactile.',null,true));
+S.push(SL('Le toucher','Le besoin de toucher se mesure','Peck & Childers (2003) · Peck & Shu (2009)','Need for touch can be measured',CARDS(3,[
+ C('bl','Need for touch','Une échelle mesure le besoin de toucher avant d\'acheter. Fort besoin + produit inaccessible = frustration.'),
+ C('or','Toucher, c\'est posséder','Toucher un objet, même brièvement, augmente le sentiment qu\'il est « à moi », et ce qu\'on est prêt à payer (Peck & Shu, 2009).'),
+ C('gr','En ligne','Pas de toucher sur un site : la marque compense par la vidéo, le zoom, le poids et la matière écrits en clair.')]),'Sur le terrain : compte combien de produits on peut prendre en main sans demander, dans chaque boutique.'));
+S.push(Q('Expérience · main levée','Deux gobelets','Même eau, bue à la paille. Dans quel gobelet a-t-elle le meilleur goût ?','Same water, drunk through a straw. Which cup makes it taste better?',['gobelet rigide','gobelet mou'],0,'<b>Le gobelet rigide.</b> Avec le gobelet mou, l\'eau est jugée moins bonne, alors que les lèvres ne touchent même pas le gobelet (Krishna & Morrin, 2008). Ce que la main sent passe dans ce que la bouche goûte. La paille sert à <b>isoler un seul sens</b> : c\'est une expérience bien construite.',null,true));
+
+/* ===== GOÛT ===== */
+S.push(SEC('Sens n° 4','Le goût','Le plus petit poids, et pourtant tout ce qu\'on appelle « bon ».','1 %'));
+S.push(SL('Le goût','Le goût dans la grille S.E.M.','Hultén (2015) · goût gastronomique et goût esthétique','Taste in the S.E.M. grid',SEM(['sucré = bon, amer = méfiance : en partie inné','le repas comme moment social, fête, rituel','le « bon goût » : qui décide ?'],['dégustation, café, verre offert','le décor comme « goût » esthétique','vaisselle, verre, assiette'],['produit comestible : saveur, signature','marque non comestible : goût <b>esthétique</b> (style, design)','partenariats : chocolat, café, champagne']),'Ta marque ne se mange pas ? Étudie son goût esthétique, et ce qu\'elle offre à boire ou à goûter en boutique.'));
+S.push(SL('Le goût','La saveur, c\'est tous les sens','Spence & Piqueras-Fiszman (2014) · Krishna (2013)','Flavour is all the senses',CARDS(4,[
+ C('bl','Avant de manger','Le nez (odeur), les yeux (couleur), les oreilles (grésillement) créent l\'attente.'),
+ C('or','En mangeant','Cinq saveurs (sucré, salé, acide, amer, umami), l\'odeur par l\'arrière du nez, la texture.'),
+ C('gr','Le contenant','Assiette, verre, gobelet, emballage : ils changent le goût perçu.'),
+ C('','Le lieu','Lumière, musique, compagnie : le même plat n\'a pas le même goût partout.')]),'<b>80 %</b> de ce qu\'on appelle « goût » vient de l\'odorat (chiffre du cours) : bouche-toi le nez, une pomme et un oignon se ressemblent.'));
+S.push(Q('Expérience · main levée','Blanche ou noire','Même mousse à la fraise. Sur quelle assiette paraît-elle plus sucrée ?','Same strawberry mousse. On which plate does it taste sweeter?',['assiette blanche','assiette noire'],0,'<b>L\'assiette blanche</b> : la mousse y paraît plus intense, plus sucrée, et elle est plus appréciée (Piqueras-Fiszman et al., 2012). La vue « goûte » avant la bouche.',null,true));
+S.push(Q('Expérience · écoute A puis B','Le goût s\'entend','Mêmes chips. Lesquelles paraissent plus fraîches ?','Same crisps. Which ones seem fresher?',['croustillant fort','croustillant étouffé'],0,'<b>Le croustillant fort</b> : en amplifiant le bruit dans le casque, les chips sont jugées plus fraîches et plus croustillantes (Zampini & Spence, 2004). Le goût s\'entend.',null,true));
+S.push({cls:'sec',html:`<div class="tag" style="color:#ffe3c2">La règle du semestre</div>${LOGO}<div class="secbig" style="font-size:4cqw;top:24%">Ce que je sens, touche et goûte raconte-t-il la même histoire que ce que je vois et entends ?<em>Do smell, touch and taste tell the same story as sight and sound? Un sac en papier fin dans une boutique de luxe, une odeur de friture dans une parfumerie : un défaut, pas un détail.</em></div>`});
+S.push(SL('Pop-up Barbade','Trois sens, trois risques','Le S de S.E.M. · mandat BTMI','Barbados pop-up: three senses, three risks',CARDS(3,[
+ C('or','Le rhum','En France, la loi Évin encadre la publicité pour l\'alcool, et il n\'y a pas de dégustation aux mineurs.'),
+ C('bl','La canne à sucre','Symbole économique <b>et</b> mémoire de l\'esclavage.'),
+ C('gr','Poisson volant et cou-cou','Un plat national, pas une « spécialité exotique ».')]),'Chaque choix sensoriel pour le pop-up : son stimulus, sa perception visée, son symbolisme, sa source, son risque culturel.'));
+S.push(SL('Synthèse','Les cinq sens en une page','Ce que tu retiens des séances 1 à 3','The five senses on one page',`<table class="tb"><tr><th>Sens</th><th>Poids</th><th>À retenir</th></tr>
+<tr><td>👁 Vue</td><td>83 %</td><td>densité, lumière, couleur jugées avant le logo</td></tr>
+<tr><td>👂 Ouïe</td><td>11 %</td><td>tempo lent, classique, volume = filtre, nom de marque sonore</td></tr>
+<tr><td>👃 Odorat</td><td>3,5 %</td><td>mémoire (Proust), odeur associée au lieu, signature</td></tr>
+<tr><td>✋ Toucher</td><td>1,5 %</td><td>instrumental / autotélique, besoin de toucher, code du luxe ou du discount</td></tr>
+<tr><td>👅 Goût</td><td>1 %</td><td>saveur = tous les sens, goût esthétique, contenant</td></tr></table>`,'Toujours le même test : les cinq stimuli racontent-ils la même histoire ?'));
+
+/* ===== RÉVISION ===== */
+S.push(SEC('Révision · important pour vendredi','Révision du QCM','Ce qui suit sert à réviser pour vendredi 11 décembre, 14h00 : QCM individuel de 20 questions, puis présentations intermédiaires.','QCM'));
+S.push(SL('Révision','Vendredi, concrètement','Calendrier du cours · groupe 202','Friday, in practice',CARDS(2,[
+ C('bl','14h00 · QCM individuel','<b>30 minutes</b>, sur papier, 20 questions à choix multiple, une seule bonne réponse par question. <b>30 %</b> de la note du cours.'),
+ C('or','Ensuite · présentations intermédiaires','Chaque équipe présente son sens. <b>25 %</b> de la note du cours. Présentations finales le vendredi 18 décembre à 14h00.')]),'Se tromper à une question de révision ne coûte rien : c\'est ici qu\'on repère ce qu\'il faut revoir.'));
+S.push(SL('Révision','Ta carte de révision','Les notions du cours, par séance','Your revision map',CARDS(3,[
+ C('bl','Séance 1 · les bases','Krishna (définition, chaîne du stimulus au comportement) · Kotler (atmosphère) · Ezeh & Harris (conception, social, ambiance) · Bronner & Hirt (poids des sens, Gestalt) · congruence · grille S.E.M. · Bouba ou Kiki · Proust','Savoir expliquer chaque notion avec un exemple'),
+ C('or','Séance 2 · cerveau et vue','Trois mémoires · Stroop · système 1 et 2 (Kahneman) · neuromarketing : EEG, IRMf, oculométrie, limites · prix et plaisir · première impression (50 ms) · lumière, densité, couleur · risque culturel · hypothèse ≠ constat','Illustration ≠ preuve'),
+ C('gr','Séance 3 · les quatre autres sens','Tempo, volume, genre (Milliman, Areni & Kim, North et al.) · symbolisme sonore · mémoire olfactive, congruence (Krishna, Parson) · toucher instrumental / autotélique (Hornik, Peck) · goût, saveur, contenant (Krishna & Morrin, Piqueras-Fiszman, Zampini & Spence)','Une étude = un résultat + une limite')]),'Pour chaque auteur : ce qu\'il a mesuré, ce qu\'il a trouvé, et pourquoi on ne l\'applique pas partout.'));
+S.push(Q('Entraînement 1 · main levée','Révision','Selon Peck & Shu (2009), que provoque le fait de toucher brièvement un objet ?','Practice 1',['rien de mesurable','un sentiment de propriété et une plus grande volonté de payer','un besoin d\'acheter moins cher','un oubli de la marque'],1,'Toucher un objet, même brièvement, augmente le sentiment qu\'il est « à moi » et ce qu\'on est prêt à payer (slide « Le besoin de toucher se mesure »).',null,true));
+S.push(Q('Entraînement 2 · main levée','Révision','Un vendeur effleure le bras d\'un client à l\'entrée d\'une librairie (Hornik, 1992). Que fait le client, et quelle précaution faut-il garder ?','Practice 2',['il part plus vite ; aucune précaution','il reste plus longtemps et achète plus ; le geste peut être mal vu aujourd\'hui','il ne remarque rien ; aucune précaution','il se plaint ; le geste est toujours interdit'],1,'Il reste plus longtemps et achète plus (Hornik, 1992), mais une étude des années 1990 peut être un risque aujourd\'hui (slide « Un geste à l\'entrée »).',null,true));
+S.push(Q('Entraînement 3 · main levée','Révision','Quel auteur illustre « l\'odeur aide à encoder le souvenir » ?','Practice 3',['Krishna, Lwin & Morrin (2010) : le crayon parfumé','Hornik (1992) : le bras effleuré','Areni & Kim (1993) : la cave à vin','Zampini & Spence (2004) : les chips'],0,'<b>Krishna, Lwin & Morrin (2010)</b> : la mémoire était meilleure avec le crayon parfumé, même sans re-sentir l\'odeur (phénomène de Proust).',null,true));
+S.push(Q('Entraînement 4 · main levée','Révision','Pourquoi la paille dans l\'expérience du gobelet de Krishna & Morrin (2008) ?','Practice 4',['pour que les lèvres ne touchent pas le gobelet : un seul sens joue','pour éviter de renverser l\'eau','pour boire plus vite','pour masquer l\'odeur de l\'eau'],0,'<b>On isole un seul sens</b> : seule la main sent la différence. Si l\'eau paraît moins bonne, c\'est la main qui l\'a « goûtée ».',null,true));
+S.push(Q('Entraînement 5 · main levée','Révision','Une marque de bijoux n\'est pas comestible. Pour le goût, que faut-il étudier d\'abord dans la grille S.E.M. ?','Practice 5',['le goût gastronomique','le goût esthétique et ce qu\'elle offre à boire ou à goûter','aucun goût : la marque est exclue','la saveur de ses concurrents'],1,'Marque non comestible : <b>goût esthétique</b> (style, design), puis ce qu\'elle offre à boire ou à goûter en boutique.',null,true));
+S.push(Q('Entraînement 3 · main levée','Révision','Garlin & Owen (2006) : une musique congruente avec la marque entraîne…','Practice 3',['moins de temps passé et moins d\'achats','plus de temps passé et plus d\'achats','aucun effet','uniquement un effet sur le volume'],1,'Une musique congruente avec la marque = plus de temps, plus d\'achats (slide « Trois boutons sur la musique d\'une boutique »).',null,true));
+S.push({html:`<div class="tag">Équipes</div>${T('Le tirage des sens','Présentation intermédiaire · vendredi','The senses draw')}<div class="body draw"><div class="lead">Nombre d'équipes : <input id="nt" type="number" min="1" max="20" value=""> <button class="snd" onclick="drawSenses()">🎲 Tirer</button></div><div class="dr" id="drout"></div><div class="lead" style="margin-top:1.4cqw;font-size:1.8cqw">Pas de rachat, pas d'échange entre équipes : le tirage est la règle. Quatre sens possibles : ouïe, odorat, toucher, goût.</div></div>`});
+S.push(SL('Vendredi','Vendredi, tu auras besoin de','En bref','On Friday',CARDS(3,[
+ C('bl','14h00','QCM individuel · 30 minutes · 20 questions · stylo.'),
+ C('or','Ensuite','Présentation intermédiaire de ton équipe : ton sens, tes deux marques, le S.E.M.'),
+ C('gr','D\'ici là','Relis ta carte de révision et les slides de la séance 3 sur Boostcamp.')]),'Bonne révision. À vendredi.'));
+S.push(SL('Sources','Sources de la séance','Références','Sources',`<div style="font-size:1.25cqw;line-height:1.38;column-count:2;column-gap:2cqw">
+Areni, C. S., & Kim, D. (1993). Classical versus top-forty music in a wine store. <i>Advances in Consumer Research</i>, 20.<br>
+Bronner, K., & Hirt, R. (Eds.). (2009). <i>Audio Branding</i>. Nomos.<br>
+Bushdid, C., et al. (2014). Humans can discriminate more than 1 trillion olfactory stimuli. <i>Science</i>, 343(6177).<br>
+Garlin, F. V., & Owen, K. (2006). Setting the tone with the tune. <i>Journal of Business Research</i>, 59(6).<br>
+Gerkin, R. C., & Castro, J. B. (2015). The number of olfactory stimuli that humans can discriminate is still unknown. <i>eLife</i>, 4.<br>
+Hornik, J. (1992). Tactile stimulation and consumer response. <i>Journal of Consumer Research</i>, 19(3).<br>
+Hultén, B. (2015). <i>Sensory Marketing: Theoretical and Empirical Grounds</i>. Routledge.<br>
+Klink, R. R. (2000). Creating brand names with meaning. <i>Marketing Letters</i>, 11(1).<br>
+Krishna, A. (2012). An integrative review of sensory marketing. <i>Journal of Consumer Psychology</i>, 22(3).<br>
+Krishna, A. (2013). <i>Customer Sense</i>. Palgrave Macmillan.<br>
+Krishna, A., Lwin, M. O., & Morrin, M. (2010). Product scent and memory. <i>Journal of Consumer Research</i>, 37(1).<br>
+Krishna, A., & Morrin, M. (2008). Does touch affect taste? <i>Journal of Consumer Research</i>, 34(6).<br>
+Lindstrom, M. (2005). <i>Brand Sense</i>. Free Press.<br>
+Milliman, R. E. (1982). <i>Journal of Marketing</i>, 46(3) · (1986). <i>Journal of Consumer Research</i>, 13(2).<br>
+North, A. C., Hargreaves, D. J., & McKendrick, J. (1999). The influence of in-store music on wine selections. <i>Journal of Applied Psychology</i>, 84(2).<br>
+Parson, A. G. (2009). Use of scent in a naturally odourless store. <i>Int. J. of Retail & Distribution Management</i>, 37(5).<br>
+Peck, J., & Childers, T. L. (2003). The "need for touch" scale. <i>Journal of Consumer Research</i>, 30(3).<br>
+Peck, J., & Shu, S. B. (2009). The effect of mere touch on perceived ownership. <i>Journal of Consumer Research</i>, 36(3).<br>
+Piqueras-Fiszman, B., et al. (2012). Is it the plate or is it the food? <i>Food Quality and Preference</i>, 24(1).<br>
+Sapir, E. (1929). A study in phonetic symbolism. <i>Journal of Experimental Psychology</i>, 12(3).<br>
+Smith, P. C., & Curnow, R. (1966). <i>Journal of Applied Psychology</i>, 50(3).<br>
+Spence, C., & Piqueras-Fiszman, B. (2014). <i>The Perfect Meal</i>. Wiley-Blackwell.<br>
+Yorkston, E., & Menon, G. (2004). A sound idea. <i>Journal of Consumer Research</i>, 31(1).<br>
+Zampini, M., & Spence, C. (2004). Auditory cues and perceived crispness of potato chips. <i>Journal of Sensory Studies</i>, 19(5).</div>`,''));
+
+/* ---------- engine ---------- */
+{const D=new Set([3, 9, 10, 11, 14, 15, 16, 21, 22, 23, 30, 33, 36, 37, 40, 44, 45, 46]);for(let i=S.length-1;i>=0;i--)if(D.has(i+1))S.splice(i,1)}
+let cur=0;const $=s=>document.querySelector(s);
+function render(){const s=S[cur],el=$('#slide');stopSnd();el.className='slide '+(s.cls||'');el.innerHTML=s.html;$('#pos').textContent=(cur+1)+' / '+S.length;$('#prog div').style.width=((cur+1)/S.length*100)+'%';if(s.on)s.on(el);try{localStorage.setItem('MS202S3_pos',cur)}catch(e){}}
+function go(d){cur=Math.max(0,Math.min(S.length-1,cur+d));render()}
+function reveal(){$('#slide').classList.add('show')}
+let cdT=null;function cdown(m){clearInterval(cdT);const b=$('#cd');b.style.display='block';let end=Date.now()+m*60000;const tick=()=>{const r=Math.max(0,end-Date.now());b.textContent=Math.floor(r/60000)+':'+String(Math.floor(r%60000/1000)).padStart(2,'0');if(!r){clearInterval(cdT)}};tick();cdT=setInterval(tick,250);b.onclick=()=>{clearInterval(cdT);b.style.display='none'}}
+function drawSenses(){const n=Math.max(1,Math.min(20,+document.getElementById('nt').value||0));if(!n)return;const sens=['ouïe','odorat','toucher','goût'];const pool=[];for(let i=0;i<n;i++)pool.push(sens[i%4]);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}document.getElementById('drout').innerHTML=pool.map((x,i)=>`<div>Équipe <b>${i+1}</b> : ${x}</div>`).join('')}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(-1)}else if(e.key==='r'||e.key==='R'){reveal()}else if(e.key==='f'||e.key==='F'){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}else if(e.key==='Home'){cur=0;render()}else if(e.key==='End'){cur=S.length-1;render()}});
+$('#slide').addEventListener('click',e=>{if(e.target.closest('button,input'))return;const r=e.clientX/window.innerWidth;if(r>.3)go(1);else go(-1)});
+if(location.hash==='#print'){document.body.innerHTML='';document.body.style.overflow='visible';S.forEach(s=>{const d=document.createElement('div');d.className='slide '+(s.cls||'');d.innerHTML=s.html;document.body.appendChild(d);if(s.on)s.on(d)});document.querySelectorAll('.bars .tr div').forEach(x=>{x.style.width=x.dataset.w+'%'});document.querySelectorAll('.slide').forEach(x=>x.classList.add('show'))}
+else{let p=0;try{p=+localStorage.getItem('MS202S3_pos')||0}catch(e){}cur=Math.min(p,S.length-1);render()}
+</script></body></html>
